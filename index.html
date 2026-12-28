@@ -1,72 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body {
-            background-color: #eaf4ff;
-            color: #203047;
-            font-family: Arial, sans-serif;
-        }
-
-        table {
-            background-color: white;
-            border-collapse: collapse;
-        }
-
-        th {
-            background-color: #4a78a8;
-            color: white;
-        }
-
-        th,
-        td {
-            padding: 10px;
-        }
-
-        input {
-            border: 1px solid #9bb5d0;
-            border-radius: 4px;
-            padding: 8px;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-            margin-top: 16px;
-            border: 4px solid #4a78a8;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lordvon BMI Calculator</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 14px;
+  background: linear-gradient(135deg,#101c42,#2563eb);
+  font-family: Arial,sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 15px 40px #0004;
+}
+h1 { text-align:center; color:#172554; margin-bottom:8px; }
+.subtitle { text-align:center; color:#64748b; }
+label { display:block; margin-top:18px; font-weight:bold; color:#334155; }
+input,select {
+  width:100%;
+  padding:13px;
+  margin-top:7px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  font-size:16px;
+}
+button {
+  width:100%;
+  margin-top:25px;
+  padding:15px;
+  background:#2563eb;
+  color:white;
+  border:0;
+  border-radius:10px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover { background:#1d4ed8; }
+#result { text-align:center; margin-top:22px; }
+#number { font-size:38px; font-weight:bold; color:#172554; }
+#category { font-size:19px; font-weight:bold; margin-top:5px; }
+.bar {
+  height:17px;
+  border-radius:20px;
+  margin-top:20px;
+  background:linear-gradient(to right,
+    #38bdf8 0% 23%,
+    #22c55e 23% 50%,
+    #facc15 50% 72%,
+    #ef4444 72% 100%);
+  position:relative;
+}
+.marker {
+  position:absolute;
+  top:-6px;
+  width:5px;
+  height:29px;
+  background:#111827;
+  border:2px solid white;
+  border-radius:5px;
+  left:0%;
+  display:none;
+}
+.scale { display:flex; justify-content:space-between; font-size:12px; color:#64748b; margin-top:8px; }
+.note { font-size:12px; color:#64748b; line-height:1.5; margin-top:20px; }
+</style>
 </head>
-
 <body>
-    <input type="text" name="text" placeholder="Enter your Name" />
-    <input type="number" name="age" placeholder="Enter your Age" />
-    <input type="text" name="email" placeholder="Enter your Email" />
-    <table>
-        <header>input the details</header>
-        <thead>
-            <tr>
-                <th>Weight</th>
-                <th>Height</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><input type="number" name="weight" placeholder="Enter your weight" /></td>
-                <td><input type="number" name="height" placeholder="Enter your height" /></td>
-            </tr>
-            <tr>
+<main class="card">
+<h1>💪 Lordvon BMI</h1>
+<p class="subtitle">Check your Body Mass Index</p>
 
-            </tr>
-        </tbody>
-    </table>
-    <img src="good bot.jpeg" alt="A picture">
-    <a href=" https://wa.me/233502771297" target="_blank">about me</a>
+<label for="age">Age</label>
+<input id="age" type="number" min="1" max="120" placeholder="Example: 25">
 
+<label for="sex">Sex</label>
+<select id="sex">
+<option value="">Select</option>
+<option value="female">Female</option>
+<option value="male">Male</option>
+</select>
+
+<label for="weight">Weight (kg)</label>
+<input id="weight" type="number" min="1" step="any" placeholder="Example: 70">
+
+<label for="height">Height (cm)</label>
+<input id="height" type="number" min="1" step="any" placeholder="Example: 175">
+
+<button type="button" onclick="calculate()">Calculate BMI</button>
+
+<section id="result" aria-live="polite">
+<div id="number"></div>
+<div id="category"></div>
+<div class="bar"><div class="marker" id="marker"></div></div>
+<div class="scale"><span>15</span><span>20</span><span>25</span><span>30</span><span>40</span></div>
+</section>
+
+<p class="note">Adult BMI is a screening measure, not a diagnosis. The categories shown apply to adults aged 20 and older. For younger people, BMI needs age-and-sex-specific interpretation.</p>
+</main>
+
+<script>
+function calculate() {
+ const ageInput=document.getElementById("age").value;
+ const weightInput=document.getElementById("weight").value;
+ const heightInput=document.getElementById("height").value;
+ const age=Number(ageInput);
+ const weight=Number(weightInput);
+ const height=Number(heightInput);
+ const sex=document.getElementById("sex").value;
+ const number=document.getElementById("number");
+ const category=document.getElementById("category");
+ const marker=document.getElementById("marker");
+ marker.style.display="none";
+ number.textContent="";
+ category.textContent="";
+
+ if(!ageInput || !weightInput || !heightInput || !sex ||
+    !Number.isInteger(age) || age<1 || age>120 ||
+    !Number.isFinite(weight) || weight<=0 || weight>500 ||
+    !Number.isFinite(height) || height<50 || height>250) {
+   category.textContent="Please enter valid details.";
+   category.style.color="#dc2626";
+   return;
+ }
+ const bmi=weight/Math.pow(height/100,2);
+ number.textContent=bmi.toFixed(1);
+ if(age<20) {
+   category.textContent="For under-20s, use age-and-sex-specific BMI growth charts.";
+   category.style.color="#475569";
+   return;
+ }
+ let text,color;
+ if(bmi<18.5){text="Underweight";color="#0284c7";}
+ else if(bmi<25){text="Healthy range";color="#16a34a";}
+ else if(bmi<30){text="Overweight";color="#ca8a04";}
+ else{text="Obesity";color="#dc2626";}
+ category.textContent=text;
+ category.style.color=color;
+ const position=Math.max(0,Math.min(100,(bmi-15)/25*100));
+ marker.style.left=`calc(${position}% - 2px)`;
+ marker.style.display="block";
+}
+</script>
 </body>
-
 </html>
