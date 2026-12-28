@@ -79,9 +79,18 @@ button:hover { background:#1d4ed8; }
 </head>
 <body>
 <main class="card">
-<h1>💪 Lordvon BMI</h1>
+<h1> DR Lordvon BMI</h1>
 <p class="subtitle">Check your Body Mass Index</p>
+<label for="name">Full Name</label>
+<input id="name" type="text" placeholder="Enter your full name" autocomplete="name">
 
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" autocomplete="email">
+<label for="consent">
+  <input type="checkbox" id="consent" style="width:auto;">
+  I agree to have my name, email, age, sex,
+  weight, height and BMI saved for record keeping.
+</label>
 <label for="age">Age</label>
 <input id="age" type="number" min="1" max="120" placeholder="Example: 25">
 
@@ -111,7 +120,19 @@ button:hover { background:#1d4ed8; }
 </main>
 
 <script>
-function calculate() {
+function calculate() {const consent = document.getElementById("consent").checked;
+const name = document.getElementById("name").value.trim();
+const email = document.getElementById("email").value.trim();
+
+if (!consent) {
+  alert("Please agree to save your information before continuing.");
+  return;
+}
+
+if (!name || !email) {
+  alert("Please enter your name and email.");
+  return;
+}
  const ageInput=document.getElementById("age").value;
  const weightInput=document.getElementById("weight").value;
  const heightInput=document.getElementById("height").value;
